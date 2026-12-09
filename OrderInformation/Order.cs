@@ -1,4 +1,7 @@
-﻿namespace OrderInfo
+﻿using System.Numerics;
+using System.Threading.Channels;
+
+namespace OrderInfo
 {
     public class Order
     {
@@ -9,14 +12,24 @@
         public string Status { get; set; } = "Pending";
         public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
-        public decimal TotalPrice()
+        //public decimal TotalPrice()
+        //{
+        //    decimal total = 0;
+        //    foreach (OrderItem item in Items)
+        //    {
+        //        total += item.ItemUnitPrice * item.ItemQuantity;
+        //    }
+        //    return total;
+        //}
+        decimal total()
         {
             decimal total = 0;
-            foreach (OrderItem item in Items)
+            for(int i =0; i <Items.Count; i++)
             {
-                total += item.ItemUnitPrice * item.ItemQuantity;
+                total += Items[i].ItemQuantity * Items[i].ItemQuantity;
             }
             return total;
         }
+        
     }
 }

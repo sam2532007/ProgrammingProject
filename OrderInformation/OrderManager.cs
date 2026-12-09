@@ -6,5 +6,10 @@ namespace OrderInfo
 {
     public class OrderManager
     {
+        List<Order> orders = new List<Order>();
+        List<Product> products = new List<Product>();
+
+        
+
     }
 }
