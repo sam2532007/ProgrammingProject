@@ -1,14 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace OrderInfo
 {
     public class Product
     {
-        public int ProductId { get; set; }
+        //read only prop
+        public int ProductId { get; }
         public int StockQuantity { get; set; }
-        public string ProductName { get; set; } = string.Empty;
-        public decimal ProductPrice { get; set; }
+        public string ProductName { get; } = string.Empty;
+        public decimal ProductPrice { get; }
+
+        public Product (int id, string name, decimal price, int stock)
+        {
+            ProductId = id;
+            ProductName = name;
+            ProductPrice = price;
+            StockQuantity = stock;
+        }
+        
+
+        
     }
 }

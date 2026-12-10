@@ -9,7 +9,7 @@ namespace OrderInfo
         public int OrderId { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        public string Status { get; set; } = "Pending";
+        public string Status { get; set; } = "Pending";//voltex' status whether shipped or not
         public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
         //public decimal TotalPrice()
@@ -21,7 +21,7 @@ namespace OrderInfo
         //    }
         //    return total;
         //}
-        decimal total()
+        public decimal total()
         {
             decimal total = 0;
             for(int i =0; i <Items.Count; i++)

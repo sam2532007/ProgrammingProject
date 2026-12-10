@@ -9,6 +9,6 @@ namespace OrderInfo
         public int ProductId { get; set; }
         public decimal ItemUnitPrice { get; set; }
         public int ItemQuantity { get; set; }
-        //other info could be added but for now this is enough ig
+        //other props could be added
     }
 }
