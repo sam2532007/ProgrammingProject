@@ -4,7 +4,6 @@
     {
         public List<Order> orders = new List<Order>();
         public List<Product> products = new List<Product>();
-        //could add a customer list
 
         public Order? GetOrderById(int orderid)
         {
