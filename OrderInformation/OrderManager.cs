@@ -1,3 +1,4 @@
+using OrderInfo;
 using System.ComponentModel.Design;
 using System.Data;
 using System.Xml;
@@ -9,7 +10,7 @@ namespace OrderInfo
 
         private List<Order> orders;
         private List<Product> products;
-        private int nextOrderId ;
+        private int nextOrderId;
         private int nextCustomerId;
 
         public OrderManager()
@@ -20,7 +21,7 @@ namespace OrderInfo
             nextCustomerId = 1;
         }
 
-        
+
         public Order? GetOrderById(int orderid)
         {
             foreach (Order o in orders)
@@ -39,7 +40,7 @@ namespace OrderInfo
             if (!string.IsNullOrEmpty(address))
             {
                 int orderid = nextOrderId++;
-                Order order = new Order(orderid, nextCustomerId , address);
+                Order order = new Order(orderid, nextCustomerId, address);
                 orders.Add(order);
             }
             else
@@ -49,29 +50,29 @@ namespace OrderInfo
             }
         }
 
-        public void editOrder(int orderid) 
+        public void editOrder(int orderid)
         {
             Order? found = GetOrderById(orderid);
-            if(found != null)
+            if (found != null)
             {
-                //if (found.Status == "Pending")
-                //{
-                //    Console.WriteLine("enter the new shipping address : ");
-                //    string? newAddress = Console.ReadLine();
-                //    if (!string.IsNullOrWhiteSpace(newAddress))
-                //    {
-                //        found.Shippingaddress = newAddress;
-                //        Console.WriteLine("address updated");
-                //    }
-                //    else
-                //    {
-                //        Console.WriteLine("invalid address");
-                //    }
-                //}
-                //else
-                //{
-                //    Console.WriteLine("order address can only be changed while pending");
-                //}
+                if (found.Status == "Pending")
+                {
+                    Console.WriteLine("enter the new shipping address : ");
+                    string? newAddress = Console.ReadLine();
+                    if (!string.IsNullOrWhiteSpace(newAddress))
+                    {
+                        found.Shippingaddress = newAddress;
+                        Console.WriteLine("address updated");
+                    }
+                    else
+                    {
+                        Console.WriteLine("invalid address");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("order address can only be changed while pending");
+                }
 
                 //the admin has the authority to change the status or other properties
                 //and the user can't change the status or the id, but can change the address of shipping??
@@ -81,21 +82,25 @@ namespace OrderInfo
                 Console.WriteLine("order not found");
                 return;
             }
-            
+
         }
-        public void deleteoOrder(int orderid) 
+        public void deleteoOrder(int orderid)
         {
             Order? found = GetOrderById(orderid);
-            if(found != null)
+
+            if (found != null)
             {
                 if (found.OrderId == orderid)
                 {
                     bool removed = orders.Remove(found);
 
-                    if(removed==true)
+                    if (removed == true)
                     {
                         Console.WriteLine("the order has been removed successfully");
-
+                        foreach (OrderItem item in found.Items)
+                        {
+                            item.product.StockQuantity += item.ItemQuantity;
+                        }
                     }
                     else
                     {
@@ -108,24 +113,26 @@ namespace OrderInfo
                 Console.WriteLine("order not found");
             }
         }
+        public void DisplayOrderItems(Order order)
+        {
+            foreach (OrderItem item in order.Items)
+            {
+                decimal subtotal = item.ItemQuantity * item.ItemUnitPrice;
 
-
+                Console.WriteLine($"Product ID: {item.product.ProductId}");
+                Console.WriteLine($"Quantity: {item.ItemQuantity}");
+                Console.WriteLine($"Unit Price: {item.ItemUnitPrice}");
+                Console.WriteLine($"Subtotal: {subtotal}");
+            }
+        }
 
         public void DisplayOrderById(int orderid)
         {
             Order? found = GetOrderById(orderid);
             if (found != null)
             {
-
                 Console.WriteLine(found.ToString());
-                //displaying each item
-                foreach (OrderItem item in found.Items)
-                {
-                    decimal subtotal = item.ItemQuantity * item.ItemUnitPrice;
-                    Console.WriteLine($"item quantity {item.ItemQuantity}, " +
-                        $"item unit price{item.ItemUnitPrice}, product id {item.product.ProductId}" +
-                        $"item subtotal {subtotal} ");
-                }
+                DisplayOrderItems(found);
             }
             else
             {
@@ -152,12 +159,12 @@ namespace OrderInfo
             }
             Console.WriteLine("add item quantity :");
             int Quantity = Convert.ToInt32(Console.ReadLine());
-            if(Quantity<=0)
+            if (Quantity <= 0)
             {
                 Console.WriteLine("invalid quantity");
                 return;
             }
-            
+
             else
             {
                 if (product.StockQuantity < Quantity)
@@ -172,14 +179,38 @@ namespace OrderInfo
                 }
             }
         }
-        public void Editorderitem(int orderid, int productid) { }
-        public void DeleteOrderitem(int orderid, int productid) 
+        public void Editorderitem(int orderid, int productid)
+        {
+            Order? found = GetOrderById(orderid);
+            OrderItem? founditem;
+            if (found != null)
+            {
+                foreach (OrderItem item in found.Items)
+                {
+                    if (item.product.ProductId == productid)
+                    {
+                        founditem = item;
+                        Console.WriteLine("enter the new quantity: ");
+                        int newQuantity = Convert.ToInt32(Console.ReadLine());
+                        int difference = newQuantity - founditem.ItemQuantity;
+                        founditem.ItemQuantity = newQuantity;
+                        founditem.product.StockQuantity -= difference;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                Console.WriteLine("item not found");
+            }
+        }
+        public void DeleteOrderitem(int orderid, int productid)
         {
             Order? found = GetOrderById(orderid);
             OrderItem? founditem = null;
-            if (found!= null)
+            if (found != null)
             {
-                foreach(OrderItem item in found.Items)
+                foreach (OrderItem item in found.Items)
                 {
                     if (item.product.ProductId == productid)
                     {
@@ -187,9 +218,9 @@ namespace OrderInfo
                         founditem.product.StockQuantity += founditem.ItemQuantity;
                         break;
                     }
-                    
+
                 }
-                if(founditem == null)
+                if (founditem == null)
                 {
                     Console.WriteLine("no item found");
                     return;
@@ -203,12 +234,23 @@ namespace OrderInfo
                 return;
             }
         }
-        
+
         public void DisplayOrderItems(int orderid) { }
 
 
         //product management
-        public void addProduct(int productid) 
+        public Product? GetProductById(int productid)
+        {
+            foreach (Product p in products)
+            {
+                if (p.ProductId == productid)
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
+        public void addProduct(int productid)
         {
             Product? product = GetProductById(productid);
             if (product == null)
@@ -222,24 +264,15 @@ namespace OrderInfo
 
             }
         }
-        public Product? GetProductById(int productid)
-        {
-            foreach (Product p in products)
-            {
-                if (p.ProductId == productid)
-                {
-                    return p;
-                }
-            }
-            return null;
-        }
-        public void EditProduct(int productid) { }
+
+        //public void EditProduct(int productid) { }//only admins can access will do later
         public void DeleteProduct(int productid)
         {
             Product? found = GetProductById(productid);
+
             if (found != null)
             {
-                if (found.ProductId== productid)
+                if (found.ProductId == productid)
                 {
                     bool removed = products.Remove(found);
 
@@ -258,7 +291,7 @@ namespace OrderInfo
             {
                 Console.WriteLine("product not found");
             }
-        
+
         }
 
         public void DisplayProductById(int productid)
@@ -271,6 +304,38 @@ namespace OrderInfo
             else
             {
                 Console.WriteLine("product not found");
+            }
+        }
+        public int LastOrderId
+        {
+            get { return nextOrderId - 1; }
+        }
+
+        public void addProduct(int id, string name, decimal price, int stock)
+        {
+            if (GetProductById(id) != null)
+            {
+                Console.WriteLine("product already exists");
+                return;
+            }
+
+            Product product = new Product(id, name, price, stock);
+            products.Add(product);
+
+            Console.WriteLine("product added successfully");
+        }
+
+        public void DisplayAllProducts()
+        {
+            if (products.Count == 0)
+            {
+                Console.WriteLine("no products available");
+                return;
+            }
+
+            foreach (Product product in products)
+            {
+                Console.WriteLine(product.ToString());
             }
         }
 
