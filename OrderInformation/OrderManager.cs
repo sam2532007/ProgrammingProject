@@ -7,7 +7,7 @@ namespace OrderInfo
     public class OrderManager
     {
 
-        private List<Order> orders;
+        private List<Order> orders;//an arraylist was required in the task but this works
         private List<Product> products;
         private int nextOrderId ;
         private int nextCustomerId;
@@ -172,7 +172,7 @@ namespace OrderInfo
                 }
             }
         }
-        public void Editorderitem(int orderid, int productid) { }
+        public void Editorderitem(int orderid, int productid) { }//later
         public void DeleteOrderitem(int orderid, int productid) 
         {
             Order? found = GetOrderById(orderid);
@@ -208,6 +208,17 @@ namespace OrderInfo
 
 
         //product management
+        public Product? GetProductById(int productid)
+        {
+            foreach (Product p in products)
+            {
+                if (p.ProductId == productid)
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
         public void addProduct(int productid) 
         {
             Product? product = GetProductById(productid);
@@ -222,18 +233,8 @@ namespace OrderInfo
 
             }
         }
-        public Product? GetProductById(int productid)
-        {
-            foreach (Product p in products)
-            {
-                if (p.ProductId == productid)
-                {
-                    return p;
-                }
-            }
-            return null;
-        }
-        public void EditProduct(int productid) { }
+        
+        public void EditProduct(int productid) { }//only admins can access will do later
         public void DeleteProduct(int productid)
         {
             Product? found = GetProductById(productid);

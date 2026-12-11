@@ -5,7 +5,6 @@ namespace OrderInfo
 {
     public class Order
     {
-        //public Customer customer {get; set;} not my job 
         public int CustomerId { get; set; }
         public int OrderId { get;}
         public string Shippingaddress { get; set; }
