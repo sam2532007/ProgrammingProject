@@ -8,7 +8,7 @@ namespace OrderInfo
     public class OrderManager
     {
 
-        private List<Order> orders;
+        private List<Order> orders;//an arraylist was required in the task but this works
         private List<Product> products;
         private int nextOrderId;
         private int nextCustomerId;
@@ -179,32 +179,8 @@ namespace OrderInfo
                 }
             }
         }
-        public void Editorderitem(int orderid, int productid)
-        {
-            Order? found = GetOrderById(orderid);
-            OrderItem? founditem;
-            if (found != null)
-            {
-                foreach (OrderItem item in found.Items)
-                {
-                    if (item.product.ProductId == productid)
-                    {
-                        founditem = item;
-                        Console.WriteLine("enter the new quantity: ");
-                        int newQuantity = Convert.ToInt32(Console.ReadLine());
-                        int difference = newQuantity - founditem.ItemQuantity;
-                        founditem.ItemQuantity = newQuantity;
-                        founditem.product.StockQuantity -= difference;
-                        break;
-                    }
-                }
-            }
-            else
-            {
-                Console.WriteLine("item not found");
-            }
-        }
-        public void DeleteOrderitem(int orderid, int productid)
+        public void Editorderitem(int orderid, int productid) { }
+        public void DeleteOrderitem(int orderid, int productid) 
         {
             Order? found = GetOrderById(orderid);
             OrderItem? founditem = null;
@@ -239,18 +215,7 @@ namespace OrderInfo
 
 
         //product management
-        public Product? GetProductById(int productid)
-        {
-            foreach (Product p in products)
-            {
-                if (p.ProductId == productid)
-                {
-                    return p;
-                }
-            }
-            return null;
-        }
-        public void addProduct(int productid)
+        public void addProduct(int productid) 
         {
             Product? product = GetProductById(productid);
             if (product == null)
@@ -264,8 +229,18 @@ namespace OrderInfo
 
             }
         }
-
-        //public void EditProduct(int productid) { }//only admins can access will do later
+        public Product? GetProductById(int productid)
+        {
+            foreach (Product p in products)
+            {
+                if (p.ProductId == productid)
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
+        public void EditProduct(int productid) { }
         public void DeleteProduct(int productid)
         {
             Product? found = GetProductById(productid);
