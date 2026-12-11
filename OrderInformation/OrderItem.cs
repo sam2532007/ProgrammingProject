@@ -6,9 +6,17 @@ namespace OrderInfo
 {
     public class OrderItem
     {
-        public int ProductId { get; set; }
+        public Product product { get; set; }
         public decimal ItemUnitPrice { get; set; }
         public int ItemQuantity { get; set; }
         //other props could be added
+
+        public OrderItem(decimal itemunitprice, int qty, Product product)
+        {
+            this.product = product;
+            ItemUnitPrice = product.ProductPrice;
+            ItemQuantity= qty;
+
+        }
     }
 }

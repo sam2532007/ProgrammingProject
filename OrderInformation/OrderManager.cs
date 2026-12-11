@@ -1,9 +1,13 @@
-﻿namespace OrderInfo
+namespace OrderInfo
 {
     public class OrderManager
     {
-        public List<Order> orders = new List<Order>();
-        public List<Product> products = new List<Product>();
+
+        private List<Order> orders = new List<Order>();
+        private List<Product> products = new List<Product>();
+        //order management using crud that i just heard about not long ago
+        public void addOrder() { }
+
 
         public Order? GetOrderById(int orderid)
         {
@@ -17,25 +21,71 @@
             return null;
         }
 
+        public void editOrder(int orderid) { }
+        public void deleteoOrder(int orderid) { }
+
+
+
         public void DisplayOrderById(int orderid)
         {
             Order? found = GetOrderById(orderid);
             if (found != null)
             {
-                Console.WriteLine($"order id {found.OrderId}, order status{found.Status}, order time {found.CreatedAt}, " +
-                    $" customer id {found.CustomerId}, order items {found.Items}");
+
+                Console.WriteLine(found.ToString());
                 //displaying each item
                 foreach (OrderItem item in found.Items)
                 {
-                    Console.WriteLine($"item quantity {item.ItemQuantity}, item unit price{item.ItemUnitPrice}, product id {item.ProductId}");
+                    decimal subtotal = item.ItemQuantity * item.ItemUnitPrice;
+                    Console.WriteLine($"item quantity {item.ItemQuantity}, " +
+                        $"item unit price{item.ItemUnitPrice}, product id {item.product.ProductId}" +
+                        $"item subtotal {subtotal} ");
                 }
-
             }
             else
             {
                 Console.WriteLine("order not found");
             }
         }
+
+
+        //item management
+        public void AdditemtoOrder(int orderid, int productid) { }
+        public void Editorderitem(int orderid, int productid) { }
+        public void DeleteOrderitem(int orderid, int productid) { }
+        public void DisplayOrderItems(int orderid) { }
+
+
+        //product management
+        public void addProduct() { }
+        public Product? GetProductById(int productid)
+        {
+            foreach (Product p in products)
+            {
+                if (p.ProductId == productid)
+                {
+                    return p;
+                }
+            }
+            return null;
+        }
+        public void EditProduct(int productid) { }
+        public void DeleteProduct(int productid) { }
+
+        public void DisplayProductById(int productid)
+        {
+            Product? found = GetProductById(productid);
+            if (found != null)
+            {
+                Console.WriteLine(found.ToString());
+            }
+            else
+            {
+                Console.WriteLine("product not found");
+            }
+        }
+
+
 
     }
 }
