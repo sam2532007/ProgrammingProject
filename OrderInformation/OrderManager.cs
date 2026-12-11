@@ -1,4 +1,5 @@
 using System.ComponentModel.Design;
+using System.Data;
 using System.Xml;
 
 namespace OrderInfo
@@ -172,7 +173,37 @@ namespace OrderInfo
             }
         }
         public void Editorderitem(int orderid, int productid) { }
-        public void DeleteOrderitem(int orderid, int productid) { }
+        public void DeleteOrderitem(int orderid, int productid) 
+        {
+            Order? found = GetOrderById(orderid);
+            OrderItem? founditem = null;
+            if (found!= null)
+            {
+                foreach(OrderItem item in found.Items)
+                {
+                    if (item.product.ProductId == productid)
+                    {
+                        founditem = item;
+                        founditem.product.StockQuantity += founditem.ItemQuantity;
+                        break;
+                    }
+                    
+                }
+                if(founditem == null)
+                {
+                    Console.WriteLine("no item found");
+                    return;
+                }
+                found.Items.Remove(founditem);
+                Console.WriteLine("item has been removed");
+            }
+            else
+            {
+                Console.WriteLine("no item found");
+                return;
+            }
+        }
+        
         public void DisplayOrderItems(int orderid) { }
 
 
@@ -203,7 +234,32 @@ namespace OrderInfo
             return null;
         }
         public void EditProduct(int productid) { }
-        public void DeleteProduct(int productid) { }
+        public void DeleteProduct(int productid)
+        {
+            Product? found = GetProductById(productid);
+            if (found != null)
+            {
+                if (found.ProductId== productid)
+                {
+                    bool removed = products.Remove(found);
+
+                    if (removed == true)
+                    {
+                        Console.WriteLine("the product has been removed successfully");
+
+                    }
+                    else
+                    {
+                        Console.WriteLine("something went wrong, product not deleted");
+                    }
+                }
+            }
+            else
+            {
+                Console.WriteLine("product not found");
+            }
+        
+        }
 
         public void DisplayProductById(int productid)
         {
