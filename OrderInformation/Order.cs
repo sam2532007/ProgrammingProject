@@ -8,20 +8,12 @@ namespace OrderInfo
         //public Customer customer {get; set;} not my job 
         public int CustomerId { get; set; }
         public int OrderId { get;}
+        public string Shippingaddress { get; set; }
         public DateTime CreatedAt { get; } = DateTime.Now;
 
-        public string Status { get; set; } = "Pending";
+        public string Status { get; private set; } = "Pending";
         public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
-        //public decimal TotalPrice()
-        //{
-        //    decimal total = 0;
-        //    foreach (OrderItem item in Items)
-        //    {
-        //        total += item.ItemUnitPrice * item.ItemQuantity;
-        //    }
-        //    return total;
-        //}
         public decimal total()
         {
             decimal total = 0;
@@ -31,11 +23,11 @@ namespace OrderInfo
             }
             return total;
         }
-        public Order(int orderid, int customerid, string orderstatus)
+        public Order(int orderid, int customerid, string shippingaddress)
         {
             OrderId = orderid;
             CustomerId = customerid;
-            Status = orderstatus;
+            Shippingaddress = shippingaddress;
         }
         public override string ToString()
         {

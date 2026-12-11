@@ -11,9 +11,8 @@ namespace OrderInfo
         public int ItemQuantity { get; set; }
         //other props could be added
 
-        public OrderItem(decimal itemunitprice, int qty, Product product)
+        public OrderItem( int qty, Product product)
         {
-            this.product = product;
             ItemUnitPrice = product.ProductPrice;
             ItemQuantity= qty;
 

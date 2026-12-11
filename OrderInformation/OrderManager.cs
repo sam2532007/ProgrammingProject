@@ -1,14 +1,25 @@
+using System.ComponentModel.Design;
+using System.Xml;
+
 namespace OrderInfo
 {
     public class OrderManager
     {
 
-        private List<Order> orders = new List<Order>();
-        private List<Product> products = new List<Product>();
-        //order management using crud that i just heard about not long ago
-        public void addOrder() { }
+        private List<Order> orders;
+        private List<Product> products;
+        private int nextOrderId ;
+        private int nextCustomerId;
 
+        public OrderManager()
+        {
+            orders = new List<Order>();
+            products = new List<Product>();
+            nextOrderId = 1;
+            nextCustomerId = 1;
+        }
 
+        
         public Order? GetOrderById(int orderid)
         {
             foreach (Order o in orders)
@@ -20,14 +31,56 @@ namespace OrderInfo
             }
             return null;
         }
+        public void addOrder()
+        {
+            Console.WriteLine("enter the shipping address :");
+            string? address = Console.ReadLine();
+            if (!string.IsNullOrEmpty(address))
+            {
+                int orderid = nextOrderId++;
+                Order order = new Order(orderid, nextCustomerId , address);
+                orders.Add(order);
+            }
+            else
+            {
+                Console.WriteLine("shipping address is required ");
+                return;
+            }
+        }
 
         public void editOrder(int orderid) 
         {
             Order? found = GetOrderById(orderid);
             if(found != null)
             {
-                
+                //if (found.Status == "Pending")
+                //{
+                //    Console.WriteLine("enter the new shipping address : ");
+                //    string? newAddress = Console.ReadLine();
+                //    if (!string.IsNullOrWhiteSpace(newAddress))
+                //    {
+                //        found.Shippingaddress = newAddress;
+                //        Console.WriteLine("address updated");
+                //    }
+                //    else
+                //    {
+                //        Console.WriteLine("invalid address");
+                //    }
+                //}
+                //else
+                //{
+                //    Console.WriteLine("order address can only be changed while pending");
+                //}
+
+                //the admin has the authority to change the status or other properties
+                //and the user can't change the status or the id, but can change the address of shipping??
             }
+            else
+            {
+                Console.WriteLine("order not found");
+                return;
+            }
+            
         }
         public void deleteoOrder(int orderid) 
         {
@@ -40,7 +93,8 @@ namespace OrderInfo
 
                     if(removed==true)
                     {
-                        Console.WriteLine("the order has been removed successfuly ");
+                        Console.WriteLine("the order has been removed successfully");
+
                     }
                     else
                     {
@@ -80,14 +134,63 @@ namespace OrderInfo
 
 
         //item management
-        public void AdditemtoOrder(int orderid, int productid) { }
+        public void AdditemtoOrder(int orderid, int productid)
+        {
+            Order? order = GetOrderById(orderid);
+            Product? product = GetProductById(productid);
+
+            if (product == null || order == null)
+            {
+                Console.WriteLine("invalid order or product");
+                return;
+            }
+            if (order.Status != "Pending")
+            {
+                Console.WriteLine("can't modify the quantity");
+                return;
+            }
+            Console.WriteLine("add item quantity :");
+            int Quantity = Convert.ToInt32(Console.ReadLine());
+            if(Quantity<=0)
+            {
+                Console.WriteLine("invalid quantity");
+                return;
+            }
+            
+            else
+            {
+                if (product.StockQuantity < Quantity)
+                {
+                    Console.WriteLine("insufficient stock");
+                }
+                else
+                {
+                    OrderItem item = new OrderItem(Quantity, product);
+                    order.Items.Add(item);
+                    product.StockQuantity -= Quantity;
+                }
+            }
+        }
         public void Editorderitem(int orderid, int productid) { }
         public void DeleteOrderitem(int orderid, int productid) { }
         public void DisplayOrderItems(int orderid) { }
 
 
         //product management
-        public void addProduct() { }
+        public void addProduct(int productid) 
+        {
+            Product? product = GetProductById(productid);
+            if (product == null)
+            {
+                Console.WriteLine("product not found");
+            }
+            else
+            {
+                Product product1 = new Product(productid, product.ProductName, product.ProductPrice, product.StockQuantity);
+                products.Add(product1);
+
+            }
+        }
         public Product? GetProductById(int productid)
         {
             foreach (Product p in products)
