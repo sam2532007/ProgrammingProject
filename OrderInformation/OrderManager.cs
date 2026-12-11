@@ -8,7 +8,7 @@ namespace OrderInfo
     public class OrderManager
     {
 
-        private List<Order> orders;//an arraylist was required in the task but this works
+        private List<Order> orders;//an arraylist was required in the task but this works just fine
         private List<Product> products;
         private int nextOrderId;
         private int nextCustomerId;
@@ -18,7 +18,6 @@ namespace OrderInfo
             orders = new List<Order>();
             products = new List<Product>();
             nextOrderId = 1;
-            nextCustomerId = 1;
         }
 
 
